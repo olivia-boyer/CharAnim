@@ -14,7 +14,7 @@ public:
     Skeleton* skeleton = nullptr;
     AReorient reorienter;
 
-    // Active playback state
+    // Playback state
     Motion* currentMotion = nullptr;
     float currentTime = 0.0f;
 
@@ -34,7 +34,6 @@ public:
     float upperBodyFadeSpeed = 4.0f;
     int spliceRootJointId = -1; // e.g., skeleton->getByName("Beta:Spine1")->getID()
 
-    // Procedural layer flags
     bool zombieArmsEnabled = false;
 
     void play(Motion* motion) {
@@ -82,11 +81,11 @@ public:
     void update(float dt) {
         if (!currentMotion || !skeleton) return;
 
-        // 1. Sample base pose
+        // Sample base pose
         currentTime = fmod(currentTime + dt, currentMotion->getDuration());
         Pose finalPose = currentMotion->getValue(currentTime);
 
-        // 2. Per-frame Crossfade using Pose::Lerp
+        // Per-frame Crossfade using Pose::Lerp
         if (isCrossfading && nextMotion) {
             nextTime = fmod(nextTime + dt, nextMotion->getDuration());
             fadeElapsed += dt;
@@ -104,7 +103,7 @@ public:
             }
         }
 
-        // 3. Per-frame Upper-Body Splice
+        // Per-frame Upper-Body Splice
         if (upperBodyMotion && spliceRootJointId != -1) {
             if (upperBodyAlpha < upperBodyTargetAlpha) {
                 upperBodyAlpha = std::min(upperBodyAlpha + upperBodyFadeSpeed * dt, upperBodyTargetAlpha);
@@ -121,12 +120,12 @@ public:
             }
         }
 
-        // 4. Procedural overrides
+        // Procedural overrides
         if (zombieArmsEnabled) {
             applyZombieArms(finalPose);
         }
 
-        // 5. Apply to skeleton and run FK once
+        // Apply to skeleton and run FK once
         applyPoseToSkeleton(finalPose, skeleton);
         skeleton->fk();
     }
@@ -151,7 +150,7 @@ private:
     }
 
     void applyZombieArms(Pose& pose) {
-        // TODO: paste your zombie-arms joint rotation overrides here
+        // TODO
     }
 
     void applyPoseToSkeleton(const Pose& pose, Skeleton* skel) {
