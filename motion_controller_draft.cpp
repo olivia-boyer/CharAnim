@@ -187,7 +187,6 @@ private:
     }
 
     void applyZombieArms(Pose& pose) {
-        // TODO: paste your zombie-arms joint rotation overrides here
     }
 
     void applyPoseToSkeleton(const Pose& pose, Skeleton* skel) {
