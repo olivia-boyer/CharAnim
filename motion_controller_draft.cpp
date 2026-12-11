@@ -53,7 +53,7 @@ public:
         reader.load("../motions/Linh/Linh0.bvh", _skeleton, _idle);
         reader.load("../motions/Linh/Linh1.bvh", _skeleton, _motion);
 
- for (int i = 0; i < _idle.getNumKeys(); i++)
+        for (int i = 0; i < _idle.getNumKeys(); i++)
         {
 
             Transform trans;
@@ -64,7 +64,7 @@ public:
             _idle.editKey(i, pose);
         }
 
-          for (int i = 0; i < _motion.getNumKeys(); i++)
+        for (int i = 0; i < _motion.getNumKeys(); i++)
         {
 
             Transform trans;
